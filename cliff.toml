@@ -1,0 +1,66 @@
+# git-cliff configuration.
+#
+# CHANGELOG.md is GENERATED from the Conventional Commit history -- never edit
+# it by hand. Regenerate it INSIDE the commit that changes the history, never as
+# a commit of its own:
+#   git-cliff --with-commit "<subject of the commit being made>" -o CHANGELOG.md
+#
+# This file is deliberately IDENTICAL in every repo (no GitHub remote block, no
+# repo-specific links), so it can be updated everywhere by copying one file.
+# The commit types below are the closed set defined in the global CLAUDE.md.
+
+[changelog]
+header = """
+# Changelog
+
+All notable changes to this project are documented in this file.
+This file is generated from the commit history -- do not edit it by hand.\n
+"""
+body = """
+{% if version %}\
+## {{ version | trim_start_matches(pat="v") }} - {{ timestamp | date(format="%Y-%m-%d") }}
+{% else %}\
+## Unreleased
+{% endif %}\
+{% for group, commits in commits | group_by(attribute="group") %}
+### {{ group | striptags | trim | upper_first }}
+{% for commit in commits %}
+- {% if commit.scope %}**{{ commit.scope }}**: {% endif %}\
+{{ commit.message | upper_first }}\
+{% endfor %}
+{% endfor %}\n
+"""
+footer = ""
+trim = true
+
+[git]
+conventional_commits = true
+# Keep non-conforming commits rather than silently dropping them -- if one shows
+# up under "Other", that is a signal the convention was not followed.
+filter_unconventional = false
+filter_commits = false
+protect_breaking_commits = true
+split_commits = false
+topo_order = false
+sort_commits = "oldest"
+tag_pattern = "v[0-9]*"
+
+# The <!-- NN --> prefixes only set section ORDER; `striptags` removes them from
+# the rendered heading. Groups sort as strings, so the numbers are two digits.
+commit_parsers = [
+  # Legacy stand-alone "regenerate the changelog" commits say nothing about the
+  # project, so they are left out of the changelog.
+  { message = '(?im)\A[a-z]+(\([^)]*\))?!?: regenerate (the )?changelog(\.md)?$', skip = true },
+  { message = '(?im)\A[a-z]+\(changelog\)!?: regenerate from the commit history$', skip = true },
+  { message = "^feat",     group = "<!-- 00 -->Features" },
+  { message = "^fix",      group = "<!-- 01 -->Bug Fixes" },
+  { message = "^revert",   group = "<!-- 02 -->Reverts" },
+  { message = "^perf",     group = "<!-- 03 -->Performance" },
+  { message = "^refactor", group = "<!-- 04 -->Refactor" },
+  { message = "^docs",     group = "<!-- 05 -->Documentation" },
+  { message = "^build",    group = "<!-- 06 -->Build" },
+  { message = "^ci",       group = "<!-- 07 -->CI" },
+  { message = "^test",     group = "<!-- 08 -->Testing" },
+  { message = "^chore",    group = "<!-- 09 -->Miscellaneous" },
+  { message = ".*",        group = "<!-- 10 -->Other" },
+]
