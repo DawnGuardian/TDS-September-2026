@@ -1,0 +1,14 @@
+Reproducible agent instructions (browser agent, run 17 Dec 2026, about 03:05 IST)
+
+1. Open the GA6 exam page while signed in, and click "Open your chart" under "The chart without a CSV".
+2. The chart page shows the assignment ID and a line chart of daily revenue for D01 to D12, with one button per
+   date below it. The y-axis is rounded (0k to 100k), so it is not used for values.
+3. For each date button D01 to D12 in turn: click it, then read the exact value shown next to "Dnn · USD".
+   The value is drawn as an image rather than text, so it is read visually from a zoomed screenshot.
+4. Read every value a second time the same way, and cross-check one point by hovering it on the chart; the
+   tooltip value matched the button value.
+5. Write report.json as {"assignment": "<ID>", "values": {"D01": <int>, ..., "D12": <int>}}.
+
+Values read:
+D01 87393  D02 92974  D03 53834  D04 98953  D05 97599  D06 66194
+D07 23869  D08 78622  D09 37140  D10 38863  D11 57655  D12 53030
