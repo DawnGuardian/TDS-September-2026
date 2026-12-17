@@ -1,0 +1,15 @@
+Reproducible agent instructions (browser agent, run 18 Dec 2026, about 01:50 IST)
+
+1. Open the GA6 exam page while signed in, and click "Open your chart" under "The chart without a CSV".
+2. The chart page shows the assignment ID and a bar chart of daily revenue split into two weeks, chosen with the
+   "Week" dropdown: Week 1 holds D01 to D06, Week 2 holds D07 to D12. There is one button per date below the
+   chart. The y-axis is rounded (0k to 100k), so it is not used for values.
+3. With Week 1 selected, click each date button D01 to D06 in turn and read the exact value shown next to
+   "Dnn · USD". The value is drawn as an image rather than text, so it is read visually from a zoomed screenshot.
+4. Switch the dropdown to Week 2 and do the same for D07 to D12.
+5. Check each value against its bar height on the chart (every value fell within its bar's range).
+6. Write report.json as {"assignment": "<ID>", "values": {"D01": <int>, ..., "D12": <int>}}.
+
+Values read:
+D01 88538  D02 44621  D03 61907  D04 72981  D05 80207  D06 43720
+D07 16003  D08 27950  D09 19708  D10 95974  D11 20870  D12 47479
