@@ -8,6 +8,7 @@ This file is generated from the commit history -- do not edit it by hand.
 ### Features
 
 - **ga-6-q-2**: Publish extracted chart revenue report
+- **ga-6-q-2**: Publish report for the reopened chart
 
 ### Miscellaneous
 
